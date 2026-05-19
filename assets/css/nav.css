@@ -7,6 +7,10 @@
   background: inherit;
 }
 
+.navbar p {
+  font-weight: bold;
+}
+
 .navbar input[type="checkbox"],
 .navbar label[for="dropdown"] {
   margin-left: auto;
@@ -30,11 +34,12 @@
   display: block;
   padding: 1em;
   color: inherit;
+  font-weight: bold;
   text-decoration: none;
 }
 
-.navbar ul .active {
-  border-bottom: solid 2px;
+.navbar ul a.active {
+  border-bottom: solid 2px var(--link) !important;
 }
 
 .navbar ul a:hover {
@@ -54,9 +59,9 @@
     margin: 0;
     flex-direction: column;
   }
-  
-  .navbar ul .active {
-    border: none;
+
+  .navbar ul a.active {
+    border: none !important;
     background-color: var(--bg3);
   }
 
