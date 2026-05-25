@@ -59,13 +59,16 @@ article {
   margin-top: 2em;
 }
 
+article h2 {
+  margin: 0;
+}
+
 article:not(:last-of-type) {
-  padding-bottom: 2em;
   border-bottom: solid 1px var(--fg2);
 }
 
 .metadata {
-  margin: 1em 0;
+  margin: 0 0 1em 0;
 }
 
 .tags {
