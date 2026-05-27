@@ -25,7 +25,13 @@
                 {{- printf " %s=%q" $k $v | safeHTMLAttr }}
               {{- end }}
             {{- end -}}
-          >{{ $name }}</a>
+          >
+            {{- $name }}
+
+            {{- if eq .PageRef "" }}
+              {{ partial "fontawesome.html" (dict "icon" "solid/arrow-up-right-from-square")}}
+            {{- end }}
+          </a>
         </li>
       {{- end }}
     </ul>
