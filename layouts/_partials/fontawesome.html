@@ -1,0 +1,3 @@
+{{ with resources.Get (printf "icons/fontawesome/svgs/%s.svg" .icon) }}
+  {{ .Content | safeHTML }}
+{{ end }}
