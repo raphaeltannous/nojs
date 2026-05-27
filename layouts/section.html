@@ -1,10 +1,22 @@
 {{ define "main" }}
-  <h1>{{ .Title }}</h1>
+  <h1>
+    {{ .Title }}
+
+    {{- if .Params.enableRSS }}
+      <a href="./index.xml">
+        {{ partial "fontawesome.html" (dict "icon" "solid/square-rss") }}
+      </a>
+    {{- end }}
+  </h1>
   {{ .Content }}
   {{ range .Pages }}
     <article>
-      <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
-      {{ partial "metadata.html" . }} 
+      <h2>
+        <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      </h2>
+
+      {{ partial "metadata.html" . }}
+
       {{- if .Description }}
         <p>{{ .Description | markdownify }}</p>
       {{- end }}
