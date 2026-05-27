@@ -1,7 +1,11 @@
 <div class="social-icons">
-  {{ range hugo.Data.socials }}
-    <a href="{{ .link }}" title="{{ .name }}">
-      {{ partial "fontawesome.html" (dict "icon" .icon) }}
-    </a>
-  {{ end }}
+  {{- $wantedType := .type }}
+
+  {{- range hugo.Data.socials }}
+    {{- if or (eq .type $wantedType) (eq $wantedType "all") }}
+      <a href="{{ .link }}" title="{{ .name }}">
+        {{ partial "fontawesome.html" (dict "icon" .icon) }}
+      </a>
+    {{- end }}
+  {{- end }}
 </div>
