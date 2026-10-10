@@ -1,8 +1,9 @@
-{{ if and (.Get "href") (.Get "src") (.Get "name") (.Get "desc") }}
-  <a class="repo" href="{{ .Get "href" | safeURL }}">
+{{ if and (.Get "src") (.Get "name") (.Get "desc") }}
+  <a class="repo" {{ with .Get "href" }}href="{{ . | safeURL }}"{{ end }}>
     <img alt="Icon" src="{{ .Get "src" | safeURL }}" width="50" height="50">
     <div>
       <h4>{{ .Get "name" }}</h4>
+
       <p>{{ .Get "desc" }}</p>
     </div>
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
